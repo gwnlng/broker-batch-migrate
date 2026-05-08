@@ -1,4 +1,4 @@
-# broker-rollback-script
+# broker-batch-migrate
 
 Python helper that mirrors the **same Snyk API endpoints** used by the `snyk-broker-config` CLI:
 
@@ -22,7 +22,7 @@ Optional environment variables:
 ## 1) Export org IDs to CSV (same data as bulk-migration list)
 
 ```bash
-python broker_rollback.py export-orgs \
+python broker_batch_migrate.py export-orgs \
   --tenant-id "$TENANT_ID" \
   --install-id "$INSTALL_ID" \
   --deployment-id "$DEPLOYMENT_ID" \
@@ -30,13 +30,12 @@ python broker_rollback.py export-orgs \
   --out-csv orgs.csv
 ```
 
-Output CSV columns: `org_id`, `org_name`.
 Output CSV columns: `org_id`, `org_name`, `org_slug`.
 
 ## 2) Migrate orgs from CSV (same endpoint as workflows connections migrate)
 
 ```bash
-python broker_rollback.py migrate-from-csv \
+python broker_batch_migrate.py migrate-from-csv \
   --tenant-id "$TENANT_ID" \
   --connection-id "$CONNECTION_ID" \
   --connection-type "$CONNECTION_TYPE" \
@@ -47,7 +46,7 @@ python broker_rollback.py migrate-from-csv \
 Dry run:
 
 ```bash
-python broker_rollback.py migrate-from-csv \
+python broker_batch_migrate.py migrate-from-csv \
   --tenant-id "$TENANT_ID" \
   --connection-id "$CONNECTION_ID" \
   --connection-type "$CONNECTION_TYPE" \
@@ -63,7 +62,7 @@ This does:
 - Clone a **classic broker** integration template into each org using the Snyk v1 clone API documented at [Integrations (v1)](https://docs.snyk.io/snyk-api/reference/integrations-v1#post-org-orgid-integrations-integrationid-clone)
 
 ```bash
-python broker_rollback.py rollback \
+python broker_batch_migrate.py rollback \
   --tenant-id "$TENANT_ID" \
   --connection-id "$CONNECTION_ID" \
   --in-csv orgs.csv \
